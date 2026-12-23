@@ -21,11 +21,13 @@ A layout can be scaled to any positive integer multiple of its primitive side. W
 
 ## What Lean verifies
 
-The [Lean 4 project](lean/README.md) verifies all 11 published layouts from their integer coordinates. It proves that the two 14-piece examples are inequivalent, that the eight 15-piece examples are pairwise inequivalent, and that the four uncut examples at these orders are irreducible. It also verifies the 51-piece example has no spans and no complete cut.
+[Minimum.lean](lean/Minimum.lean) proves **the minimum is 14**. The lower bound is stronger than the cube problem. It holds in any positive integer rectangular host, even when only identical ordered triples of dimensions are forbidden. A perfect 14-piece cube of side 2520 supplies the upper bound.
 
-**The minimum of 14 still depends on the external enumeration.** Lean proves that any smaller solution would contain an uncut layout of 4 through 13 pieces in a rectangular host with distinct ordered dimensions. [Reduction.lean](lean/Mondrian/Reduction.lean) states this remaining exclusion as an explicit hypothesis of `minimum_of_exclusion`. Lean does not yet exclude those cases or prove the lists at 14 and 15 exhaustive.
+The [Lean 4 proof](lean/README.md) checks the mathematical reduction and exhausts orders 4 through 13. The order 11, 12 and 13 projection sweeps use Lean's `native_decide`, so the full result trusts compiled Lean evaluation. The kernel alone verifies a lower bound of 11, the enumeration and certificate logic, and all product and matching checks through order 13.
 
-With Lean 4.31.0, Lake and Python 3.10 or newer, run the following from the repository root to compare the CSVs, build the proofs, audit their axiom dependencies and replay the declarations in the kernel.
+Lean also verifies all 11 published layouts, distinguishes the two order-14 examples and the eight order-15 examples within their respective families, and proves irreducibility for the four uncut examples at these orders. The classification claims at 14 and 15 still rely on the original computation.
+
+With the pinned Lean 4.31.0 toolchain, Lake, Bash and Python 3.10 or newer, run the following from the repository root on 64-bit Linux. The [proof guide](lean/README.md) explains the two axiom audits and the scope of kernel replay.
 
 ```sh
 bash lean/check.sh --replay

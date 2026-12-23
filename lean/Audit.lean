@@ -9,9 +9,18 @@ example : ∃ bs : List Box, bs.length = 14 ∧ Perfect 2520 bs := exists_fourte
 example : family14.length = 2 ∧ family14.Pairwise Separated := family14_separated
 example : family15.length = 8 ∧ family15.Pairwise Separated := family15_separated
 example : NoSpan 514080 cube51 := cube51_noSpan
+example : ∀ (r : Box) (bs : List Box), Layout r bs → 11 ≤ bs.length :=
+  fun _ _ h => h.kernel_lower_bound
 example : UncutExclusion → Minimum 14 := minimum_of_exclusion
 
 #check Perfect.four_le
+#check Layout.factorial_grid
+#check Graph.enumerate_sound
+#check Graph.certify_sound
+#check Terminal.product_exclusion
+#check exclusion_of_sweeps
+#check Layout.kernel_lower_bound
+#print axioms Layout.kernel_lower_bound
 #check eight_le_of_noSpan
 #check Layout.uncut_sublayout
 #check class_14_1_irreducible

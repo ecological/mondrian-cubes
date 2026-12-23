@@ -32,8 +32,7 @@ theorem Perfect.four_le {L : Nat} {bs : List Box} (p : Perfect L bs) :
   obtain ⟨_,_,_,sub,_,bound⟩ := p.layout.uncut_sublayout
   exact Nat.le_trans bound sub.length_le
 
-/-- Exact exclusion still required for the computer-assisted proof.
-This is a proposition and no proof of it is asserted in this project. -/
+/-- The residual exclusion, proved by uncut_exclusion in Minimum.lean. -/
 def UncutExclusion : Prop :=
   ∀ (r : Box) (bs : List Box), Layout r bs → Uncut r bs →
     4 ≤ bs.length → bs.length ≤ 13 → False
