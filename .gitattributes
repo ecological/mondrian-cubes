@@ -1,0 +1,8 @@
+*.csv -text
+*.png -text
+*.py text eol=lf
+*.cpp text eol=lf
+*.md text eol=lf
+*.log text eol=lf
+*.sh text eol=lf
+*.tex text eol=lf

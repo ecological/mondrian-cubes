@@ -1,0 +1,14 @@
+n  spectra  products  shape_sets  packings  classes  primitive_cube_sides
+4 1 0 0 0 0
+5 2 0 0 0 0
+6 3 0 0 0 0
+7 9 0 0 0 0
+8 19 0 0 0 0
+9 48 3 1 0 0
+10 116 66 1 0 0
+11 286 127 0 0 0
+12 753 4689 1 0 0
+13 1882 14790 0 0 0
+14 5090 338604 12 16 2 2520 5040
+15 12947 2537541 240 16 2 360 540
+All candidate shape sets and canonical layouts match exactly.

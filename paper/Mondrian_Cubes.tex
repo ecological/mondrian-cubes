@@ -1,0 +1,260 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=.92in,bottom=.94in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,xcolor,booktabs,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{162234}
+\definecolor{accent}{HTML}{194D8D}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,pdftitle={Perfect Mondrian dissections of the cube: minimality and classification},pdfauthor={Randal S. Pope}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{accent}PERFECT MONDRIAN DISSECTIONS OF THE CUBE}
+\fancyhead[R]{\sffamily\footnotesize R. S. POPE}
+\fancyfoot[L]{\sffamily\footnotesize Preprint\enspace$\cdot$\enspace 23 December 2026}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\sect}[1]{\section*{\color{accent}\sffamily #1}\phantomsection\addcontentsline{toc}{section}{#1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\sffamily\bfseries #1}\enspace}
+\newcommand{\captext}[1]{\par{\small\sffamily\color{ink}#1\par}}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\newcommand{\ax}{\texttt{axes.cpp}}
+\newcommand{\nn}{\mathbb{N}}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.1}
+\raggedbottom
+\input{table.tex}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont Perfect Mondrian dissections of the cube\par}
+\vspace{3pt}
+{\sffamily\color{accent}\Large Minimality and classification\par}
+\vspace{10pt}
+{\large Randal S. Pope}\quad$\cdot$\quad 23 December 2026
+\end{center}
+
+\begin{quotation}\small
+\textbf{Abstract.} The least number of pairwise noncongruent, equal-volume integer boxes in a nontrivial axis-parallel dissection of a cube is fourteen. Up to scaling and cube symmetries there are two minimum dissections. Their primitive sides are 2520 and 5040. There are eight classes at fifteen pieces, with smallest side 360. The computer-assisted proof first bounds both the numerator and the denominator of each normalized edge length by divisibility into a factorial. This makes it possible to search all integer scales at once. We also give a 51-piece example with no box spanning opposite faces and answer a fixed-volume packing question of Pegg.
+\end{quotation}
+
+\begin{center}
+\includegraphics[width=.405\linewidth]{fig01.png}\hspace{.07\linewidth}\includegraphics[width=.405\linewidth]{fig11.png}\\[-2pt]
+\makebox[.405\linewidth]{\sffamily\bfseries A\quad Side 2520}\hspace{.07\linewidth}\makebox[.405\linewidth]{\sffamily\bfseries B\quad Side 5040}
+\end{center}
+\captext{Figure 1. The two minimum dissections, with the pieces translated apart. Five colors suffice to distinguish all pieces sharing a positive-area face patch. Both layouts require five.}
+
+\lead{The problem.} Dissect $[0,L]^3$ into $n\ge2$ closed boxes with disjoint interiors, parallel to the axes. All edge lengths are positive integers. Require equal volumes and distinct \emph{unordered} triples of side lengths. A box may span two opposite faces. Call such a dissection a perfect integer Mondrian cube. Two solutions are equivalent if a uniform rescaling followed by a permutation and independent reversals of the axes identifies the boxes.
+
+\lead{Theorem 1 (computer-assisted).} The minimum is $n=14$. The two classes A and B in Table 1 exhaust the minimum. An integer side $L$ admits fourteen pieces exactly when $2520\mid L$. Both classes are irreducible, meaning that no proper group of two or more pieces forms a box.
+
+\lead{Theorem 2 (computer-assisted).} At $n=15$ there are two classes without a complete plane cut and six with one. The admissible sides are exactly the positive multiples of at least one of $360,540,1260$.
+\newpage
+
+\sect{1\quad Two minimum dissections}
+Each entry of Table 1 gives a lower corner and an ordered triple of lengths. Multiply \emph{both} triples componentwise by $(40,126,105)$ for A or $(45,16,42)$ for B. This scales the grids $63\times20\times24$ and $112\times315\times120$ to the two integer cubes. For example, A1 measures $200\times2268\times2520$ and has volume $1\,143\,072\,000=2520^3/14$.
+\begin{center}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{r@{\quad}rrrr}
+\toprule
+&\multicolumn{2}{c}{\textbf{A}\quad Side 2520}&\multicolumn{2}{c}{\textbf{B}\quad Side 5040}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ID & Corner & Lengths & Corner & Lengths\\
+\midrule
+\TableRows
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Table 1. Coordinates before the indicated axis scalings. Box IDs refer to the same rows in the supplement.}
+
+\lead{Direct verification.} In each scaled table the boxes lie inside the cube, each has volume $L^3/14$, and every pair is separated along at least one axis. Hence the boxes fill the cube. Sorting the three lengths in each row produces fourteen distinct triples. A has four spans, in rows 1, 2, 13 and 14. B has two, in rows 4 and 11. For each of the $2^{14}-14-2=16\,368$ subsets with 2 through 13 boxes, the smallest enclosing axis-parallel box has larger volume than the subset. The program \texttt{verify.py} implements these checks independently of the enumeration.
+
+\lead{Face contacts.} Make two IDs adjacent if the boxes share a positive-area face patch. There are 47 edges for A and 44 for B. In A, the triangle $(4,6,7)$ is adjacent to both 1 and 11, forcing them to agree in any four-coloring. The triangle $(6,10,12)$ similarly forces 11 and 5 to agree, yet 1 and 5 touch. For B use $(2,3,8)$ and $(6,9,13)$ with the same forced pairs. Five-colorings in row order, using colors 0 through 4, are
+\[
+ A:\quad 01342130142304,\qquad B:\quad 01232123310441.
+\]
+
+\lead{A consequence for rectangular hosts.} For exactly fourteen pieces the least volume of an integer rectangular host is $120\,960$. Indeed, the ordered classification proved below permits independent axis scaling. In each column of Table 1 the grid extent and all lengths on a given axis have gcd one. Thus each primitive grid dimension must be multiplied by a positive integer. The B grid already exceeds four times the volume of the A grid. Testing the multiplier triples of product at most four for A leaves just $(1,4,1)$ and $(2,1,2)$ with distinct unordered shapes. Their hosts measure $63\times80\times24$ and $126\times20\times48$.
+
+\newpage
+\sect{2\quad A finite grid for every rational scale}
+\lead{An auxiliary problem.} Allow an arbitrary rational rectangular host, rational pieces and distinct \emph{ordered} triples. Thus $(2,3,5)$ and $(3,2,5)$ can occur together. Independent scaling of the three axes preserves this condition and equality of volumes. Normalize to the unit cube. Any integer dissection is included, since following a line from a boundary through a generic point of a box face expresses its coordinate as a sum of integer lengths.
+
+A smallest auxiliary dissection has no proper rectangular group of two or more pieces. Otherwise that group is a smaller example. A \emph{complete cut} is an interior plane parallel to a face meeting no box interior. A smallest example has none, since either a smaller group results or the two pieces are equal slabs. With no complete cut no piece spans two axes. It therefore contains at most two cube corners, giving $n\ge4$. Every length is greater than $1/n$ since the product of the other two is less than one.
+
+\lead{Lemma 3 (factorial grid).} For any rational equal-volume box dissection of the unit cube, both the reduced numerator and the reduced denominator of every length divide $D=n!$. Every face coordinate belongs to $D^{-1}\mathbb Z$.
+
+\emph{Proof.} On one axis make the face coordinates vertices, and give each box an edge between its endpoints. Count parallel edges separately. An interval of length $l$ contributes perpendicular area $1/(nl)$. At every internal vertex the starting and ending areas agree, since crossing boxes contribute on both sides. Thus, summing over incident edges,
+\[
+ g(x)=\sum_{xy}\frac{1}{x-y},\qquad g(0)=-n,\quad g(1)=n,\quad g(x)=0\ \ (0<x<1).
+\]
+Fix a prime $p$, write $v=v_p$ with $v(0)=+\infty$, and adjoin zero to the set of valuations of the lengths. Take consecutive values $a<b$ in this augmented set. Group vertices by the equivalence relation $v(x-y)\ge b$. In a class $C$ choose $c\in C$ and sum
+\[
+ S_C=\sum_{x\in C}(x-c)g(x).
+\]
+Each edge internal to $C$ contributes one, since its two terms combine. Each edge leaving $C$ contributes a term of valuation at least $b-a$. Hence $S_C$ is congruent to the internal edge count modulo $p^{b-a}$, meaning the difference has valuation at least $b-a$.
+
+If $b>0$ then $a\ge0$. Every endpoint term in $S_C$ has valuation at least $b$, so $p^{b-a}$ divides the number of edges of valuation at least $b$, after summing over $C$. If $b\le0$, the two boundary vertices are in one class and together contribute $n$. Subtracting the internal edge count from $n$ shows that $p^{b-a}$ divides the number of edges of valuation at most $a$.
+
+On either side of zero the corresponding cumulative counts are distinct integers in $[1,n]$. Their product divides $n!$, so the gaps on that side sum to at most $v_p(n!)$. This proves both divisibilities. Following incoming edges to 0 expresses every vertex as a sum of lengths. \hfill$\square$
+
+In grid units, a length $l=u/v$ in lowest terms gives $Dl=u(D/v)$, a divisor of $D^2$. The resulting finite list for the no-cut search is $\{w:w\mid D^2,\ D/n<w\le D\}$.
+\newpage
+\sect{3\quad Enumerating a single axis}
+Let $m$ be the number of interior levels on a given axis. Orient the edges from smaller to larger endpoint. Every interior vertex has incoming and outgoing edges. If exactly one box ends and one starts, their transverse footprints coincide, forcing equal axial lengths by volume. This would repeat an ordered triple. Each outer face and each regular section must involve at least two boxes, since a single box there would span both transverse directions. Counting endpoints gives $3m+4\le2n$. The case $m=0$ contributes just the list of $n$ full lengths.
+
+\lead{Graph generation.} For each remaining $m$, the program \ax{} enumerates the upper triangular matrix of edge multiplicities in increasing order of the lower endpoint. At level $i$ it enumerates all feasible outgoing degrees, then all distributions among later endpoints. It requires at least one edge to cross each internal level, enforces the degrees above and checks that the next vertex has an incoming edge. If $r$ internal levels remain, $A$ edges cross the new slab and $B$ of them reach the terminal vertex, the $s$ unassigned edges must satisfy
+\[
+ s\ge r,\qquad s\ge u+\max(0,2-B),\qquad
+ 2s\ge3r-(A-B)+\max(0,2-B),
+\]
+where $u$ counts future internal levels still lacking an incoming edge. These inequalities count required starts, ends and total incidences respectively. Reversal of the whole axis leaves its sorted length list unchanged.
+
+\lead{A small transition.} Suppose a single ending face is replaced by two to four boxes with a common upper endpoint, or conversely. The many faces would tile a rectangle by equal-area rectangles with distinct ordered dimensions. This is impossible. A spanning rectangle gives a full cut at an inner edge. Without one, four different corner owners are necessary. With four, equal top and bottom breakpoints give a vertical cut. If they differ, the diagonally opposite owners meet over the intervening strip, forcing the left and right horizontal breakpoints to agree. Recursing along cuts reaches two equal-area siblings with identical dimensions. The common axial length now repeats a triple.
+
+\lead{Certified coordinates.} For an edge $e=ij$ put $L_e(t)=t_j-t_i$ and $F(t)=\sum_e\log L_e(t)$. The internal gradient vanishes at a solution $t$. Let $u$ have the correct boundary values, coordinates in $[0,1]$ and positive edge differences. Put $h=t-u$ and $T=\max_i|h_i|$. If $R\ge\|\nabla F(u)\|_1$, then
+\[
+ RT\ \ge\ \nabla F(u)\cdot h
+ =\sum_{e=ij}\frac{(h_j-h_i)^2}{L_e(u)L_e(t)}
+ \ \ge\ T^2/m .
+\]
+The identity follows by subtracting the zero gradient. Each denominator is at most one. A path from a maximizing vertex back to 0 has at most $m$ edges, giving the last inequality by Cauchy--Schwarz. Thus every edge differs from its proposal by at most $2mR$. Numerical convergence is unnecessary for this bound.
+\newpage
+\sect{4\quad From lengths to packings}
+\lead{Integer certificate.} Newton iteration proposes coordinates rounded to multiples of $1/S$, $S=10^{15}$. For an edge with rounded integer difference $b$, the program uses $\lfloor S^2/b\rfloor$ in place of $S/L_e(u)$. If $G_i$ is the signed sum at vertex $i$, the bound $R=(2n+\sum_i|G_i|)/S$, summed over internal vertices, covers all rounding errors. A proposed order inversion exceeding $2mR$ is impossible. For each edge intersect its certified interval with the allowed grid list. An empty intersection rejects the graph. An ambiguous nonempty intersection aborts the run. No such abort occurred. Propagate the remaining lengths from 0, checking path consistency, endpoint order, total extent and exact balance by signed sums of $D^2/w$ for grid lengths $w$.
+
+The executable requires assertions, including $b\ge\lfloor S/(n+5)\rfloor$. Thus each reciprocal floor is below $21S$ for $n\le15$, and even $2n$ such terms fit signed 64-bit storage. Products involving $S^2$, $SD$ and sums of at most $n$ terms bounded by $D^2$ fit signed 128-bit storage. Candidate length lists are deduplicated after sorting.
+
+\lead{Joining three lists.} In grid units put $V=D^3/n$. The product of all $3n$ lengths must be $V^n$. The program \texttt{combine.py} orders lists by product and considers triples with products $a\le b\le c$. It requires $a^3\le V^n$ and $b^2\le V^n/a$. Additive prime-exponent keys locate possible third lists. Exact products decide acceptance. For $h$ occurrences of one length $x$, the $h$ second lengths must be distinct because $z=V/(xy)$. The program tries every such subset with the required multiplicities available, subtracts the counts and recurses. At fixed $x$ the resulting $z$ values are also distinct. Every ordered shape set is retained once.
+
+\lead{Placement.} The program \texttt{classify.py} divides each axis by the gcd of its extent and its lengths. Coordinates are sums of lengths, so this loses no placements. In lexicographic order find the first uncovered unit cell. Along the first two coordinates it suffices to inspect zero and upper endpoints of previously placed boxes, since a new gap cannot arise at a start alone. Along the last coordinate use the first missing interval. A future box covering this cell must start there, since any smaller lower corner would already be occupied.
+
+Try each unused shape at that corner. Check containment and disjoint interiors. On axial lines through the centers of transverse corner cells of the new box, every unfilled gap must be a subset sum of unused lengths in that direction. The program uses this necessary condition and continues after every success. At a leaf, total volume proves coverage. Convert to the least common cube scale. Of all 48 axis permutations and reflections take the lexicographically least sorted table of corners and lengths.
+
+These tests cover all no-cut solutions. They may retain additional candidates until the final packing step. The presence or absence of a cut is checked directly in every resulting class.
+\newpage
+\sect{5\quad The enumeration and the extra piece}
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & Axis lists & Product matches & Shape sets & Packings & Classes\\
+\midrule
+4 & 1 & 0 & 0 & 0 & 0\\
+5 & 2 & 0 & 0 & 0 & 0\\
+6 & 3 & 0 & 0 & 0 & 0\\
+7 & 9 & 0 & 0 & 0 & 0\\
+8 & 19 & 0 & 0 & 0 & 0\\
+9 & 48 & 3 & 1 & 0 & 0\\
+10 & 116 & 66 & 1 & 0 & 0\\
+11 & 286 & 127 & 0 & 0 & 0\\
+12 & 753 & 4,689 & 1 & 0 & 0\\
+13 & 1,882 & 14,790 & 0 & 0 & 0\\
+14 & 5,090 & 338,604 & 12 & 16 & 2\\
+15 & 12,947 & 2,537,541 & 240 & 16 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Table 2. Exhaustive search covering layouts without a complete cut. Packings count completions under the program's ordering of the three axis lists. The last column identifies equivalent completions.}
+
+\lead{Proof of Theorem 1.} If a smaller auxiliary solution existed, a smallest one would have no complete cut and at least four boxes. Table 2 rules it out. At fourteen the same argument excludes cuts and proper rectangular groups. Both normalized classes in the table pass the stronger unordered test. The primitive side is the least common multiple of all normalized length denominators, since every coordinate is a sum of lengths. It divides any admissible side for that class. The two primitive sides are 2520 and 5040 and $2520\mid5040$. \hfill$\square$
+
+\lead{Proof of Theorem 2.} The no-cut classes have primitive sides 360 and 540. A complete cut must separate a singleton from fourteen pieces, since each nonsingle side is an auxiliary solution. The singleton has thickness $1/15$ in unit coordinates. Normalize the other side independently to a cube. By Theorem 1 and the auxiliary classification, it must be A or B. Up to cube symmetries the only choice left is which of its three axes to compress by $14/15$. The singleton can be placed at the high end by reflection. The six resulting primitive sides are
+\[
+\begin{array}{c|rrr}
+\text{Seed}&x&y&z\\ \hline
+ A&1080&12600&1260\\
+ B&2520&75600&25200
+\end{array}
+\]
+The six coordinate tables constructed by \texttt{fullcuts.py} pass the unordered shape test. The eight primitive sides are distinct, so the layouts are inequivalent. Removing multiples of smaller entries leaves $360,540,1260$. \hfill$\square$
+
+The smallest side at order fifteen is therefore one seventh of the smallest side at order fourteen. This comparison concerns these two orders alone.
+\newpage
+\sect{6\quad Removing every span}
+A span is a box reaching both opposite faces along at least one axis. Every class in Theorems 1 and 2 has a span. The minimum with no spans is therefore strictly larger than fifteen. Its exact value remains open here.
+
+\begin{minipage}[c]{.60\linewidth}
+\lead{Proposition 4.} A cube of side $514\,080$ admits a perfect 51-piece dissection with no span and no complete cut.
+
+\emph{Construction.} In the unit cube put
+\[
+(x,y,z,a)=\left(\frac1{10},\frac8{17},\frac5{12},\frac{10}{27}\right).
+\]
+Start with the following six regions. They have disjoint interiors and their volumes are the indicated weights divided by 51.
+\end{minipage}\hfill
+\begin{minipage}[c]{.35\linewidth}\centering\includegraphics[width=\linewidth]{fig41.png}\end{minipage}
+
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Region & Lower corner & Lengths & Weight\\
+\midrule
+1 & $(0,0,0)$ & $(x,y,z)$ & 1\\
+2 & $(0,y,0)$ & $(x,1-y,a)$ & 1\\
+3 & $(x,0,a)$ & $(1-x,y,z-a)$ & 1\\
+4 & $(x,0,0)$ & $(1-x,1,a)$ & 17\\
+5 & $(0,y,a)$ & $(1,1-y,1-a)$ & 17\\
+6 & $(0,0,z)$ & $(1,y,1-z)$ & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+Keep the first three boxes intact. In region 4 remove successive low-end slabs along axes $Y,X,Y$, cutting off fractions $1/17,1/16,1/15$ of the current length. Each slab has volume $1/51$. Do the same in region 5 along $X,Y,X$. Three regions of weight 14 remain.
+
+Insert the normalized A dissection into each of these three regions by scaling and translation. For the remainder of region 4 take the new $X,Y,Z$ coordinates from seed coordinates $(X,Z,Y)$ respectively. For the remainder of region 5 use $(Z,X,Y)$. For region 6 use $(X,Y,Z)$. The result has $3+6+3\cdot14=51$ pieces.
+
+Multiplication by $514\,080$ makes all endpoints integral. The script \texttt{reference/lift.py} performs the substitutions with fractions and checks that the resulting sorted length triples are all distinct. It verifies containment, common volume and disjoint interiors for all 1275 pairs. Every length is strictly smaller than the cube side. At each internal face coordinate some box crosses the plane in its interior. This suffices because any complete cut must coincide with a face coordinate. \hfill$\square$
+
+The three inserted copies of A each form a rectangular group, so this example is reducible. The example illustrates why absence of a complete cut and irreducibility are different conditions.
+\newpage
+\sect{7\quad A fixed packing question of Pegg}
+In 2016 Pegg [1] asked for distinct integer boxes of equal volume in a cuboid and posed a minimum-defect question for cubes. His question also included the following specific instance.
+
+\lead{Proposition 5 (computer-assisted).} A $24\times24\times20$ box cannot be dissected into 16 pairwise noncongruent axis-parallel integer boxes of volume 720.
+
+\emph{Proof.} There are exactly 16 sorted triples $1\le a\le b\le c\le24$ with $abc=720$. Every putative tiling uses them all. We describe the finite calculation in \texttt{pegg/check.py}, which is separate from the search in Table 2.
+
+On an axis of extent $D$, an interval of length $s$ contributes section area $720/s$. At zero enumerate every nondecreasing multiset of starting lengths whose contributions total $11520/D$. A length can appear on that axis at most as often as the number of distinct shapes containing it. Schedule the contributions at the respective endpoints. At the earliest pending interior endpoint enumerate starts whose contributions sum to those ending there, and continue. Reject overshoots, exhausted counts and impossible remaining sums. In the last test, every further contribution is at least $720/D$ and at most $720/s$ when $s$ is the smallest permitted next length. Accept exactly sixteen intervals ending with no pending internal endpoint.
+
+This gives 1665 length multisets for a 24-axis and 792 for a 20-axis. Adding multiplicities over all three axes must give the total length multiplicities in the sixteen shapes, with repetitions inside a shape counted. Up to exchanging the two 24-axes there are 368 such choices. For each, try all permutations of each shape consistent with the remaining multiplicities. Just one ordered shape set survives.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$4\times9\times20$ & $6\times12\times10$ & $6\times15\times8$ & $8\times5\times18$\\
+$10\times4\times18$ & $10\times9\times8$ & $12\times4\times15$ & $12\times5\times12$\\
+$16\times3\times15$ & $16\times9\times5$ & $20\times2\times18$ & $20\times6\times6$\\
+$20\times12\times3$ & $24\times3\times10$ & $24\times5\times6$ & $24\times15\times2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A regular $YZ$ section through the interior of the $4\times9\times20$ piece also meets the three pieces with $X$ length 24. These four rectangles occupy
+\[
+ 9\cdot20+3\cdot10+5\cdot6+15\cdot2=270
+\]
+of the available 480 area units. Exactly six subsets of the other twelve rectangles supply the missing 210.
+
+For any rectangle in a proposed section, a horizontal line through its interior avoiding all boundaries must cover width 24 using that rectangle and some subset of the others. The analogous vertical line must cover height 20. In each of the six subsets at least one rectangle fails at least one of these two necessary subset-sum tests. This excludes all orientations. \hfill$\square$
+\newpage
+\sect{8\quad Context and verification}
+\lead{Related work.} Pegg's cuboid questions [1] and the cube defect array A386297 [2] motivate the integer problem. In two dimensions Kim [3] gives a 42-rectangle perfect square and Tao [4] gives a 24-rectangle square. Tao's factorial denominator reduction and use of rational coordinates motivated this search. Lemma 3 uses a valuation argument on the projected graph to control numerators as well. The reciprocal equations and the logarithmic functional are instances of the fixed-energy framework of Abrams and Kenyon [5]. No planar minimum is assumed in the proof.
+
+Slaughter [6] gives perfect cubes with 57 and 132 pieces without a complete cut. The latter also avoids spans. Lebowitz-Lockard and Tenenbaum [7] study a cube condition requiring distinct lengths along a common axis, which is stronger than pairwise noncongruence. Our claims concern the stated minimum and classification. We make no claim of historical priority.
+
+\lead{Reproduction.} From the supplement root run \texttt{python3 verify.py} for direct checks of the examples and \texttt{bash run.sh} for the exhaustive computation, including the separate packing test in Section 7. The primary programs require GNU C++17 with signed 128-bit integers and Python 3.10 or later. Keep assertions enabled. The archive includes the source, reference logs and coordinate tables.
+
+\texttt{bash run.sh --both} also runs a second implementation with GMP. It builds interval graphs by ending levels, includes both orientations and isolates coordinates using only denominator divisibility. It agreed on all 56 projected list files across $74\,580\,044$ graphs before reversal. A separate matcher uses exact product groups and binary constraints. A second placement program sweeps each axis and joins the results by intersecting pairwise overlap masks. Both the shape sets and the canonical layouts agreed through fifteen. Removing reversal and the small transition test through fourteen still gave the same two classes. These implementations share mathematical reductions. The checks are computational and have not received independent peer review.
+
+\lead{Use of AI.} The author directed this investigation. OpenAI ChatGPT and Codex contributed substantially to finding constructions, developing arguments, writing and running the search and cross-checks, reviewing the literature and drafting this preprint. The second implementations were also generated with AI assistance.
+
+\medskip
+{\sffamily\bfseries\large References}\par
+{\small\raggedright
+[1] E. Pegg, \src{https://math.stackexchange.com/questions/1904745}{Divide a cuboid into distinct same-area integer-sided cuboids}, Mathematics Stack Exchange, question 1904745, 26 August 2016.\par
+[2] J. Rodrigo, \src{https://oeis.org/A386297}{A386297}, The On-Line Encyclopedia of Integer Sequences, 2025.\par
+[3] H. Kim, \src{https://github.com/skyho0526/perfect-mondrian-partition/tree/17e4caa35884f07043b6e4f767c47334f754e091}{A perfect Mondrian partition}, GitHub, 2026.\par
+[4] V. Tao, \src{https://github.com/platers/mondrian-problem}{The perfect Mondrian problem}, especially \src{https://github.com/platers/mondrian-problem/blob/9d2c7c69972b861fa1f1e8fc67d01ccae348d052/perfect/Reductions.md}{Two reductions for all tile counts}, GitHub, 2026.\par
+[5] A. Abrams and R. Kenyon, \src{https://arxiv.org/abs/1505.05785}{Fixed-energy harmonic functions}, Discrete Analysis 2017:18, 21 pp.\par
+[6] F. Slaughter, \src{https://github.com/FreemanSlaughter/perfect-mondrian/blob/161a2b34f710f9c2fa251b79db18a9bf9cd38052/cube/README.md}{Perfect Mondrian cubes: 57 and 132 cuboids}, GitHub, 23 December 2026.\par
+[7] N. Lebowitz-Lockard and G. Tenenbaum, \src{https://tenenb.perso.math.cnrs.fr/PPP/Mondrian.pdf}{On solutions to the Mondrian puzzle}, preprint, 22 October 2026.\par}
+\end{document}

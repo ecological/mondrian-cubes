@@ -1,0 +1,16 @@
+n 4 shape sets 0 packings 0 classes 0
+n 5 shape sets 0 packings 0 classes 0
+n 6 shape sets 0 packings 0 classes 0
+n 7 shape sets 0 packings 0 classes 0
+n 8 shape sets 0 packings 0 classes 0
+n 9 shape sets 1 packings 0 classes 0
+n 10 shape sets 1 packings 0 classes 0
+n 11 shape sets 0 packings 0 classes 0
+n 12 shape sets 1 packings 0 classes 0
+n 13 shape sets 0 packings 0 classes 0
+n 14 shape sets 12 packings 16 classes 2
+n 14 class 1 side 2520 distinct shapes 14 full spans 4
+n 14 class 2 side 5040 distinct shapes 14 full spans 2
+n 15 shape sets 240 packings 16 classes 2
+n 15 class 1 side 360 distinct shapes 15 full spans 3
+n 15 class 2 side 540 distinct shapes 15 full spans 3

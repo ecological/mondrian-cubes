@@ -1,0 +1,7 @@
+/run.*/
+/relaxed-run.*/
+__pycache__/
+/paper/*.aux
+/paper/*.out
+/paper/*.log
+/paper/*.pdf

@@ -1,0 +1,59 @@
+n=4 scale=24 admissible lengths=6
+n=4 m=1 generated=2 reversal=2 grid=2 admissible=2 spectra=1 time=0.001621
+n=5 scale=120 admissible lengths=17
+n=5 m=1 generated=5 reversal=5 grid=5 admissible=5 spectra=3 time=0.001673
+n=5 m=2 generated=2 reversal=2 grid=2 admissible=1 spectra=1 time=0.001684
+n=6 scale=720 admissible lengths=32
+n=6 m=1 generated=9 reversal=9 grid=9 admissible=9 spectra=5 time=0.001704
+n=6 m=2 generated=19 reversal=19 grid=18 admissible=10 spectra=5 time=0.00176
+n=7 scale=5040 admissible lengths=91
+n=7 m=1 generated=14 reversal=14 grid=14 admissible=14 spectra=8 time=0.001785
+n=7 m=2 generated=68 reversal=68 grid=61 admissible=38 spectra=14 time=0.001842
+n=7 m=3 generated=36 reversal=36 grid=28 admissible=10 spectra=5 time=0.001882
+n=8 scale=40320 admissible lengths=126
+n=8 m=1 generated=20 reversal=20 grid=20 admissible=20 spectra=11 time=0.001916
+n=8 m=2 generated=173 reversal=173 grid=155 admissible=94 spectra=31 time=0.002068
+n=8 m=3 generated=315 reversal=315 grid=233 admissible=77 spectra=22 time=0.002314
+n=8 m=4 generated=26 reversal=26 grid=18 admissible=2 spectra=2 time=0.002351
+n=9 scale=362880 admissible lengths=213
+n=9 m=1 generated=27 reversal=27 grid=27 admissible=27 spectra=15 time=0.0024
+n=9 m=2 generated=366 reversal=366 grid=328 admissible=194 spectra=61 time=0.002681
+n=9 m=3 generated=1435 reversal=1435 grid=1045 admissible=324 spectra=75 time=0.003932
+n=9 m=4 generated=850 reversal=850 grid=480 admissible=80 spectra=23 time=0.004862
+n=10 scale=3628800 admissible lengths=373
+n=10 m=1 generated=35 reversal=35 grid=35 admissible=35 spectra=19 time=0.00505
+n=10 m=2 generated=688 reversal=688 grid=618 admissible=360 spectra=111 time=0.005764
+n=10 m=3 generated=4747 reversal=4747 grid=3426 admissible=1023 spectra=206 time=0.009836
+n=10 m=4 generated=7821 reversal=7821 grid=4239 admissible=654 spectra=119 time=0.017194
+n=10 m=5 generated=1219 reversal=1219 grid=504 admissible=41 spectra=17 time=0.018635
+n=11 scale=39916800 admissible lengths=1104
+n=11 m=1 generated=44 reversal=44 grid=44 admissible=44 spectra=24 time=0.018954
+n=11 m=2 generated=1190 reversal=1190 grid=1068 admissible=608 spectra=182 time=0.019934
+n=11 m=3 generated=12914 reversal=12914 grid=9281 admissible=2601 spectra=482 time=0.030675
+n=11 m=4 generated=43012 reversal=43012 grid=22667 admissible=3174 spectra=447 time=0.073337
+n=11 m=5 generated=27418 reversal=27418 grid=10325 admissible=790 spectra=143 time=0.106188
+n=11 m=6 generated=715 reversal=715 grid=205 admissible=7 spectra=6 time=0.107309
+n=12 scale=479001600 admissible lengths=1494
+n=12 m=1 generated=54 reversal=54 grid=54 admissible=54 spectra=29 time=0.107573
+n=12 m=2 generated=1934 reversal=1934 grid=1746 admissible=959 spectra=285 time=0.109177
+n=12 m=3 generated=30730 reversal=30730 grid=22255 admissible=5707 spectra=1018 time=0.134982
+n=12 m=4 generated=176022 reversal=176022 grid=92398 admissible=11286 spectra=1410 time=0.304689
+n=12 m=5 generated=270922 reversal=270922 grid=97507 admissible=6144 spectra=758 time=0.615024
+n=12 m=6 generated=59152 reversal=59152 grid=14927 admissible=509 spectra=116 time=0.709009
+n=13 scale=6227020800 admissible lengths=4437
+n=13 m=1 generated=65 reversal=65 grid=65 admissible=65 spectra=35 time=0.710117
+n=13 m=2 generated=2994 reversal=2994 grid=2706 admissible=1436 spectra=417 time=0.713265
+n=13 m=3 generated=66275 reversal=66275 grid=48118 admissible=11404 spectra=1944 time=0.779792
+n=13 m=4 generated=592387 reversal=592387 grid=309575 admissible=33106 spectra=3673 time=1.31952
+n=13 m=5 generated=1742349 reversal=1742349 grid=608139 admissible=31575 spectra=2891 time=3.25509
+n=13 m=6 generated=1173182 reversal=1173182 grid=268171 admissible=7526 spectra=823 time=4.8988
+n=13 m=7 generated=71132 reversal=71132 grid=11318 admissible=175 spectra=65 time=5.01829
+n=14 scale=87178291200 admissible lengths=7667
+n=14 m=1 generated=77 reversal=77 grid=77 admissible=77 spectra=41 time=5.01957
+n=14 m=2 generated=4457 reversal=4457 grid=4042 admissible=2083 spectra=603 time=5.02318
+n=14 m=3 generated=132495 reversal=132495 grid=96848 admissible=21298 spectra=3593 time=5.14248
+n=14 m=4 generated=1732197 reversal=1732197 grid=909815 admissible=85522 spectra=9087 time=6.82626
+n=14 m=5 generated=8533154 reversal=8533154 grid=2948843 admissible=129558 spectra=10253 time=16.3255
+n=14 m=6 generated=12513134 reversal=12513134 grid=2723965 admissible=64193 spectra=4858 time=33.4249
+n=14 m=7 generated=3406861 reversal=3406861 grid=474997 admissible=6857 spectra=835 time=39.0194
+n=14 m=8 generated=36365 reversal=36365 grid=3660 admissible=21 spectra=15 time=39.0965

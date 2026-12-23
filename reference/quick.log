@@ -1,0 +1,17 @@
+reference/class_14_1.csv volume 1143072000 shapes 14 spans 4 cuts 0 contacts 47
+  proper subsets tested 16368 rectangular groups 0
+  minimum contact colors 5. High multiplicity points: [((840, 378, 1575), 5), ((840, 1134, 1575), 5), ((1800, 1890, 630), 5), ((1800, 1890, 1575), 5)]
+reference/class_14_2.csv volume 9144576000 shapes 14 spans 2 cuts 0 contacts 44
+  proper subsets tested 16368 rectangular groups 0
+  minimum contact colors 5. High multiplicity points: [((3240, 2880, 2352), 5), ((3915, 2016, 2352), 5)]
+reference/class_15_1.csv volume 3110400 shapes 15 spans 3 cuts 0 contacts 49
+  proper subsets tested 32751 rectangular groups 0
+reference/class_15_2.csv volume 10497600 shapes 15 spans 3 cuts 0 contacts 50
+  proper subsets tested 32751 rectangular groups 0
+reference/cube51.csv volume 2663924723712000 shapes 51 spans 0 cuts 0 contacts 218
+cut_1_x side 1080 15 distinct shapes, one full cut
+cut_1_y side 12600 15 distinct shapes, one full cut
+cut_1_z side 1260 15 distinct shapes, one full cut
+cut_2_x side 2520 15 distinct shapes, one full cut
+cut_2_y side 75600 15 distinct shapes, one full cut
+cut_2_z side 25200 15 distinct shapes, one full cut
