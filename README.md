@@ -3,7 +3,7 @@
 **Minimality and classification**  
 Randal S. Pope · Preprint of 23 December 2026
 
-[Read the paper](https://zenodo.org/records/25577034/files/Mondrian_Cubes.pdf) · [DOI 10.5281/zenodo.25577034](https://doi.org/10.5281/zenodo.25577034) · [Archived software and data](https://zenodo.org/records/25577034/files/Mondrian_Cubes_Source.zip)
+[Read the paper](https://zenodo.org/records/25577034/files/Mondrian_Cubes.pdf) · [DOI 10.5281/zenodo.25577034](https://doi.org/10.5281/zenodo.25577034) · [Lean proofs](lean/README.md) · [Archived software and data](https://zenodo.org/records/25577034/files/Mondrian_Cubes_Source.zip)
 
 ![Exploded view of the 14-piece cube of side 2520](paper/fig01.png)
 
@@ -18,6 +18,18 @@ The computer-assisted minimum is **14**. Up to uniform scale, permutations of ax
 | 15 | Yes | 1080, 1260, 2520, 12600, 25200, 75600 |
 
 A layout can be scaled to any positive integer multiple of its primitive side. When all spans are forbidden, the exact minimum remains open here. The 51-piece construction is reducible. A separate computation rules out 16 distinct volume-720 pieces in a 24 × 24 × 20 host.
+
+## What Lean verifies
+
+The [Lean 4 project](lean/README.md) verifies all 11 published layouts from their integer coordinates. It proves that the two 14-piece examples are inequivalent, that the eight 15-piece examples are pairwise inequivalent, and that the four uncut examples at these orders are irreducible. It also verifies the 51-piece example has no spans and no complete cut.
+
+**The minimum of 14 still depends on the external enumeration.** Lean proves that any smaller solution would contain an uncut layout of 4 through 13 pieces in a rectangular host with distinct ordered dimensions. [Reduction.lean](lean/Mondrian/Reduction.lean) states this remaining exclusion as an explicit hypothesis of `minimum_of_exclusion`. Lean does not yet exclude those cases or prove the lists at 14 and 15 exhaustive.
+
+With Lean 4.31.0, Lake and Python 3.10 or newer, run the following from the repository root to compare the CSVs, build the proofs, audit their axiom dependencies and replay the declarations in the kernel.
+
+```sh
+bash lean/check.sh --replay
+```
 
 ## Check the examples
 
@@ -46,7 +58,7 @@ Both commands build fresh outputs in a new run directory. The second includes th
 
 * Sections 2–4 of the preprint justify the finite search at all integer scales. Orders 2 and 3 are excluded analytically. The minimum/ programs generate the necessary projected length lists at orders 4 through 15, match three lists to sets of distinct ordered shapes, and exhaust placements. The search covers every solution with no complete cut. Section 5 deals with complete cuts separately.
 * The primary run checks the reference logs, ignoring axis timing, and compares every canonical coordinate file. The 16 raw completions at each of orders 14 and 15 depend on the ordering convention. The corresponding two uncut classes at each order are the counts modulo symmetry.
-* The extended run checks the number of graphs by a counting recurrence and regenerates the projected lists by ending levels using GMP. It recomputes the shape sets with binary constraints and the layouts with three sweeps and overlap masks. See reaxis/README.md and repack/README.md. The checks share mathematical lemmas. Agreement cross-checks the computation. The proof has not been formalized or independently peer reviewed.
+* The extended run checks the number of graphs by a counting recurrence and regenerates the projected lists by ending levels using GMP. It recomputes the shape sets with binary constraints and the layouts with three sweeps and overlap masks. See reaxis/README.md and repack/README.md. The checks share mathematical lemmas. Agreement cross-checks the computation. The exhaustive computation has not been formalized in Lean or independently peer reviewed.
 * As an optional stress test, run `bash relaxed/run.sh`. This removes the reversal reduction and the small transition filter through order 14. It tests 2,145 candidate shape sets at order 14 in place of 12, leaving the same two classes. It uses the primary matching and placement code.
 
 To verify archive contents on Linux before running, use `sha256sum -c SHA256SUMS`. The manifest covers the source, illustrations, reference data and documentation. Fresh outputs are separate.
@@ -68,8 +80,8 @@ The table generator uses the reference CSVs. The three PNG illustrations are inc
 
 Randal S. Pope, *Perfect Mondrian dissections of the cube: minimality and classification*, preprint and computational supplement, 23 December 2026.
 
-The author directed this investigation. OpenAI ChatGPT and Codex assisted substantially with constructions, mathematical arguments, software, computational checks, literature review and writing. This includes both implementations.
+The author directed this investigation. OpenAI ChatGPT and Codex assisted substantially with constructions, mathematical arguments, software, computational checks, literature review and writing. This includes both implementations and the subsequent Lean development.
 
 ## Archive and license
 
-The [version 1.0 deposit](https://zenodo.org/records/25577034) is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This repository reproduces the archived source files with added citation, links and Git configuration. The checksum manifest reflects these changes.
+The [version 1.0 deposit](https://zenodo.org/records/25577034) is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [original repository revision](https://github.com/ecological/mondrian-cubes/tree/f5afb9352f4c6b86e4cb589aa3ce9f0389681649) accompanies that deposit. The Lean project was added later on GitHub. The root checksum manifest covers the current repository files.

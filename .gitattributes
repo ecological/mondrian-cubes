@@ -6,3 +6,8 @@
 *.log text eol=lf
 *.sh text eol=lf
 *.tex text eol=lf
+*.lean text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+lean/lean-toolchain text eol=lf
+**/.gitignore text eol=lf

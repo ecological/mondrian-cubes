@@ -1,0 +1,6 @@
+name = "mondrian"
+version = "0.1.0"
+defaultTargets = ["Mondrian"]
+
+[[lean_lib]]
+name = "Mondrian"
