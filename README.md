@@ -5,6 +5,8 @@ Randal S. Pope · Preprint of 23 December 2026
 
 [Read the paper](https://zenodo.org/records/25577034/files/Mondrian_Cubes.pdf) · [DOI 10.5281/zenodo.25577034](https://doi.org/10.5281/zenodo.25577034) · [Lean proofs](lean/README.md) · [Archived software and data](https://zenodo.org/records/25577034/files/Mondrian_Cubes_Source.zip)
 
+**Higher dimensions** · [The asymptotic minimum for irreducible perfect Mondrian dissections](higher/paper/Mondrian_Dimensions.pdf) · [Source and checks](higher/README.md). This separate preprint proves $I(d)=2d+O(1)$ when every axis is active. The DOI and Lean development above refer to the three-dimensional paper.
+
 ![Exploded view of the 14-piece cube of side 2520](paper/fig01.png)
 
 Dissect an integer cube into at least two axis-parallel boxes with equal volume and integer lengths. No two may have the same three lengths in any order. Spans between opposite faces are allowed.

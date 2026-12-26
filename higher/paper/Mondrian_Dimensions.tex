@@ -1,0 +1,783 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,tikz}
+\usepackage[margin=1.02in,headheight=14pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{ocean}{HTML}{006868}
+\definecolor{bluewash}{HTML}{ACD6E8}
+\definecolor{goldwash}{HTML}{F7CA79}
+\definecolor{mintwash}{HTML}{A5D7C3}
+\definecolor{rosewash}{HTML}{F6B6A6}
+\definecolor{lilacwash}{HTML}{C7C2E9}
+\hypersetup{colorlinks=true,allcolors=ocean,pdftitle={The asymptotic minimum for irreducible perfect Mondrian dissections},pdfauthor={Randal S. Pope}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Irreducible perfect Mondrian dissections}
+\fancyhead[R]{\small Randal S. Pope}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\half}{\tfrac12}
+\newcommand{\third}{\tfrac13}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\region}[6]{\draw[draw=ink,line width=.55pt,fill=#1] (#2,#3) rectangle (#4,#5) node[midway,font=\small\bfseries\sffamily,text=ink]{#6};}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{ocean} DISCRETE GEOMETRY \hfill PREPRINT\quad 26 DECEMBER 2026}\par
+\vspace{12pt}
+\noindent{\fontsize{21}{25}\selectfont\bfseries\color{ink}
+The asymptotic minimum for irreducible\\perfect Mondrian dissections\par}
+\vspace{10pt}
+\noindent{\large Randal S. Pope}\par
+\vspace{8pt}
+\begin{abstract}
+How many equal-volume boxes of different shapes are needed to dissect an integer
+$d$-cube if every direction is used and no proper group of tiles forms a box?
+We prove that the minimum is $2d+O(1)$. The lower bound counts interior
+face levels and gives an extra contribution for directions with a single cut.
+For the upper bound we fill a three-dimensional region in two incompatible
+ways. Each additional direction then costs just two tiles on average, up to a
+bounded total error. The excess over $2d$ is at most 20 for every $d\ge20$
+and at most 10 in an infinite arithmetic progression.
+\end{abstract}
+
+\section{The problem and the result}
+In a \emph{perfect integer Mondrian dissection} the host is a cube of integer
+side, partitioned into at least two axis-parallel boxes with positive integer
+side lengths and equal volumes. No two boxes have the same multiset of side
+lengths. Thus rotating or reflecting a piece never gives another piece.
+We work up to boundary faces. Every endpoint is integral relative to the
+lower corner, by following a generic coordinate line from a host face.
+Equivalently, we may work in the unit cube with rational coordinates and
+clear one common denominator at the end.
+
+An axis is \emph{active} if some tile does not span it. We require all $d$
+axes to be active, since otherwise every dissection could simply be extruded.
+A partition is \emph{irreducible} if no proper subcollection of at least two tiles
+has a box as its union. Write $I(d)$ for the minimum tile count with these
+two additional conditions, taking $I(d)=\infty$ if the class is empty.
+
+\begin{theorem}\label{thm:main}
+For every integer $d\ge5$,
+\[
+             2d\ \le\ I(d)\ \le\ \max\{60,2d+20\}.
+\]
+For $d=79+56j$, $j=0,1,2,\ldots$, we have $I(d)\le 2d+10$. In particular,
+\[
+       \lim_{d\to\infty}\frac{I(d)}d=2,\qquad
+       \liminf_{d\to\infty}\bigl(I(d)-2d\bigr)\le10 .
+\]
+\end{theorem}
+
+The asymptotic conclusion and both constructions in unbounded dimension
+have direct proofs. Only the supplementary bound of 60 for $5\le d\le23$
+uses a finite verification. For comparison, in dimension three the minimum
+is 14, and a minimum example is irreducible~\cite{cube}. The bounds here
+leave open the optimal additive term.
+
+\paragraph{Relation to Boolean partitions.}
+Filmus et al.~\cite{original} studied irreducible subcube partitions with
+every direction active. Proofs of the sharp Boolean bound $2d-1$ for
+$d\ge3$ appear in Niu~\cite{niu} and in work communicated by
+Filmus~\cite{filmus}. We adapt Niu's selection, ordering and triangular
+pairing arguments to intervals which may cross some levels and stop at
+others. The equal-volume and shape conditions then exclude the Boolean
+case itself.
+\newpage
+\section{A lower bound from ordered coordinates}\label{sec:lower}
+
+Tile an axis-parallel box by $n$ axis-parallel boxes of positive volume.
+Discard any directions spanned by every piece, and suppose that $d\ge2$
+directions remain. Write $m_i$ for the number of distinct interior face
+levels in direction $i$, and $b$ for the number of \emph{binary}
+directions, those with $m_i=1$.
+
+\begin{theorem}\label{thm:lower}
+For an irreducible partition,
+\[
+ n\ge 1+\sum_{i=1}^d m_i+\min\{b,d-2\}.
+\]
+If all volumes are equal and the \emph{ordered} length vectors are
+distinct, then $n\ge2d$. In particular $I(d)\ge2d$ whenever defined.
+\end{theorem}
+
+We use the selection and ordering method of Niu for Boolean
+subcube partitions~\cite{niu}. For the rank of the binary activation
+matrix across a split of the order, compare the rank gain in
+\cite[Lemma 2.1]{filmus}. The adaptations here allow arbitrary
+ordered slab alphabets, with marks required only on some binary
+coordinates. A block rank argument uses a fixed probability law.
+
+\subsection{The contribution of an ordering}
+
+The elementary open slabs between consecutive face levels, including
+the host endpoints, form a finite ordered alphabet on each axis.
+Ignoring boundaries, the pieces partition the product of these
+alphabets into products of consecutive intervals. Choose independent
+uniform symbols $x_i$ on the alphabets, regardless of the physical slab
+widths. Write $B$ for the piece label, and $C(f)=\mathbb E[f\mid B]$.
+These conditional averages are vectors in the $n$-dimensional space
+of functions of $B$, with its probability inner product. Given $B$,
+the coordinates are still independent. Thus for functions of disjoint
+sets of coordinates,
+\[
+  \langle C(f), C(g)\rangle = \mathbb E[fg]
+     = \mathbb E[f]\mathbb E[g].
+\]
+
+The map $f\mapsto C(f)$ is injective on functions of $x_i$ alone.
+If the averages vanish, the cumulative sum of $f$ takes equal values
+at the two ends of every projected piece interval. Each endpoint
+is connected to the initial endpoint by a chain of such intervals,
+obtained by following an axial line through a transverse cell
+witnessing the endpoint. Thus all cumulative sums vanish.
+
+For an arbitrary order of the coordinates, use a basis of centered
+functions on each alphabet. For axis $i$, let $a$ run over assignments
+to all earlier axes and $c$ over assignments to all later axes.
+Take the row and column vectors
+\[
+ C(\mathbf 1_a f(x_i)),\qquad C(g(x_i)\mathbf 1_c),
+\]
+where $f,g$ run over that basis. They are orthogonal to constants.
+In the matrix of their pairwise inner products, a row for an earlier
+axis pairs to zero with a column for a later axis by the
+disjoint-coordinate identity. Write $M_i$ for the diagonal block.
+Summing its rows over $a$ and columns over $c$ gives the Gram matrix
+of the $m_i$ independent vectors $C(f(x_i))$. Thus
+$\operatorname{rank} M_i\ge m_i$. Choosing a nonsingular minor of full
+rank in each diagonal block gives a nonsingular block triangular minor
+in the orthogonal complement of constants. Consequently
+\begin{equation}\label{eq:ordered-rank}
+ n\ge 1+\sum_i \operatorname{rank} M_i\ge 1+\sum_i m_i.
+\end{equation}
+
+For a binary axis $i$, let $E_i$ be the event that the piece at a
+point restricts coordinate $i$ to a sign. A line in direction $i$
+either lies in one piece or meets two pieces, one on each side.
+Thus $E_i$ is independent of the sign of $i$ itself. For the centered
+contrast taking values $\pm1$, its average on a piece is the fixed sign
+or zero if the piece spans the bit. By conditional independence,
+\[
+ M_i(a,c)=\Pr(a)\Pr(c)\,\mathbf 1_{E_i}(a,c).
+\]
+Indeed the squared average of the contrast on a piece is precisely
+the indicator of $E_i$, and the two assignment indicators are
+conditionally independent on that piece.
+
+A \emph{minimal obstruction} to an event is a partial assignment
+having no extension in the event but admitting an extension after
+any one prescription is dropped. If a minimal obstruction to $E_i$ has
+coordinates on both sides of $i$ in the order, its earlier and later
+parts separately extend to feasible assignments but their combination
+does not. Thus the support of $M_i$ is not a Cartesian product,
+and $\operatorname{rank} M_i\ge2$. We next find an order giving this
+extra dimension simultaneously to the desired bits.
+
+\subsection{Choosing partners}
+
+Call an event a product if it is a Cartesian product of arbitrary
+one-coordinate sets. A product which is a union of pieces splits into
+rectangular components by taking maximal consecutive runs in each
+coordinate. Each piece lies in one component by contiguity.
+
+Every $E_i$ is nonempty by activity. It cannot be full, since a full
+cut produces two rectangular groups, at least one with two or more
+pieces by~\eqref{eq:ordered-rank}. It cannot be a product either,
+as each component would contain both pieces on some active line.
+Here and below we use irreducibility. A point outside $E_i$ but in the
+product of its one-coordinate projections supplies a minimal
+obstruction on at least two coordinates. Each coordinate in a minimal
+obstruction can change membership by itself. Extend all the other
+prescriptions to a feasible point, then restore the prescribed value.
+At both points the covering piece restricts the changed coordinate,
+since a spanning piece would contain both.
+
+Mark any $\min\{b,d-2\}$ bits. An option for $i$ is a triple
+$\{i,j,k\}$ with $j,k$ distinct coordinates of a common minimal
+obstruction to $E_i$. A set $H$ of triples is \emph{sparse} if every
+vertex set $U$ of size at least two contains at most $|U|-2$ triples
+of $H$. Call a vertex set attaining equality tight. A block is a maximal
+tight set of at least three vertices. Two tight sets sharing at least two vertices have tight
+union, by adding their counts and subtracting at most the capacity
+of their intersection. Hence blocks meet in at most one vertex.
+Each selected triple belongs to exactly one block, since its own set
+is tight. Say a triple is spanned by $H$ if it lies in a block.
+This holds precisely when it is selected or cannot be added while
+preserving sparsity. Spanning persists under sparse extension, and
+any sparse family spanned by $H$ has size at most $|H|$, by summing
+the capacities of the blocks.
+
+\paragraph{Block count.}
+Let $X$ be a subset of the marks and $H$ any sparse family spanning
+all their options. In a block $U$, let $M$ be the marks of $X$ having
+an option in $U$. We claim $|M|\le |U|-2$. Otherwise $W$, the
+complement of $U$, is nonempty since at least two vertices are
+unmarked. There is at most one coordinate $A$ in $U\setminus M$.
+For $i\in M$, no minimal obstruction can use coordinates in both
+$U$ and $W$, since the corresponding option would share two vertices
+with $U$ and extend outside it. Thus $E_i$ factors across $U$ and $W$.
+A forbidden recombination of two feasible projections would contain
+a mixed minimal obstruction.
+
+Let $C_i$ be the projection of $E_i$ on $W$. Choose a largest $C_i$
+by cardinality and call it $C$. Let $S=\{i\in M:C_i=C\}$. If changing
+$j\in M$ can change $E_i$ for $i\in S$, the same internal witness
+works throughout $C$ by factorization. Both pieces at such a change
+restrict $j$, so $C_j\supseteq C$ and $j\in S$ by maximality.
+Each $i\in S$ has two internal partners, at least one in $M$,
+so $|S|\ge2$. Also $C$ must be a product. Otherwise a minimal obstruction
+for $C$ with two exterior partners gives options using those partners
+for two different marks of $S$. The two options lie in a common block
+by their shared partners. This block shares both marks with $U$,
+which is impossible.
+
+On $C$ the pattern of fixed signs and free coordinates in $S$ is
+determined by the $S$ coordinates and possibly $A$. Use a singleton
+alphabet for $A$ if absent. For a fixed value of $A$, any occurrence
+of the all-free pattern gives this pattern for all assignments on $S$,
+by varying $S$ inside its witness piece. Hence the union of the
+$E_i$ for $i\in S$ is $C$ times a nonempty subset of $A$ times all
+other alphabets in full. Each rectangular component contains both
+pieces on an active line, so the union fills the entire grid.
+In particular $C$ is full and no pattern is all-free.
+
+Now the locus of each attained pattern is its specified subcube on
+$S$ times a subset of $A$ times all other alphabets in full.
+Indeed the free coordinates can vary arbitrarily inside a witness
+piece. Every component is a proper rectangular union and hence a
+single piece. All pieces therefore span $W$, contradicting activity.
+This proves the block count. Summing over the blocks gives
+$|H|\ge |X|$.
+
+\paragraph{Sparse representatives.}
+We include the short independent representatives argument in the
+spirit of Rado's theorem~\cite{rado}.
+Start with an empty family $D$ and all marks still to choose.
+For the remaining marks $Y$ maintain that every sparse extension
+of $D$ spanning all options of any $Z\subseteq Y$ has size at least
+$|D|+|Z|$. The block count gives the initial condition. Induct on
+$|Y|$. If equality occurs for some nonempty proper $Z$ at an
+extension $H$, choose representatives for $Z$ by induction, giving
+$D'$ of size $|H|$. Its triples are spanned by $H$. The options
+of $Z$ are spanned by $D'$ since otherwise we could enlarge $D'$
+while still spanned by $H$. The condition for $D'$ and $Y\setminus Z$
+now follows from the old one on adjoining $Z$ to any subset of the
+remaining marks. If no such equality occurs and $Y$ is nonempty,
+choose any remaining mark and add an unspanned option, available by
+the singleton condition. Every nonempty subset of the other marks
+had at least one unit of slack. This completes the induction.
+
+\paragraph{Ordering.}
+Direct each mark to both its selected partners. Every nonempty subset
+of marks has at least two distinct outgoing neighbors outside it,
+called exits. Otherwise its triples lie on at most one more vertex than
+its own size, violating sparsity. Choose two unmarked roots and direct
+each other unmarked vertex to both roots. Every nonempty set disjoint
+from the roots still has at least two exits.
+
+Start with the roots as singleton boundary sets $L,R$ and the
+remaining vertices in the middle $M$. For every nonempty subset of
+$M$ maintain at least two exits, some outside $L$ and some outside $R$.
+If $M$ is nonempty, some $v\in M$ points to $L$. Choose a maximal
+$D\subseteq M\setminus\{v\}$ with all exits in $L\cup\{v\}$,
+allowing $D$ empty. Write $F$ for the remainder. Applying the
+invariant to $D\cup\{v\}$ shows that $v$ points also to $F$ or $R$.
+Recurse on $D$ with right boundary enlarged by $\{v\}\cup F$. A subset of
+$D$ with all exits in this enlarged boundary could exit only at $v$.
+Recurse on $F$ with left boundary enlarged by $D\cup\{v\}$. A subset of
+$F$ with all exits there could be adjoined to $D$, contrary to
+maximality. The other conditions persist. Concatenating the $D$
+order, $v$ and the $F$ order, between the initial roots, places
+each mark between its partners. Equation~\eqref{eq:ordered-rank}
+now proves the first bound of Theorem~\ref{thm:lower}.
+
+\subsection{The equal-volume case}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:lower}]
+If all axes are binary, choose a longer sign on each axis, breaking
+ties arbitrarily. Let the piece at that corner restrict the nonempty
+set $S$ of axes. Another piece restricting all of $S$ and at least
+one more axis has strictly smaller volume. One restricting exactly
+$S$ with the same volume must have identical ordered lengths.
+Thus only the chosen piece restricts all of $S$. Fix the other signs
+and sum the tiling identity with alternating signs over $S$.
+The constant side vanishes while the chosen piece contributes
+$\pm1$ and all other pieces contribute zero, a contradiction.
+
+If exactly one direction is nonbinary, $\sum_i m_i\ge d+1$ and
+$d-2$ marks give $n\ge2d$. With at least two nonbinary directions
+$\sum_i m_i\ge2d-b$ and all $b$ bits can be marked, giving
+$n\ge2d+1$. In particular
+equality at $2d$ requires exactly one direction with two interior
+levels and all others binary.
+\end{proof}
+
+\section{Two fillings of a pair of boxes}\label{sec:fill}
+We use three coordinates $x,y,z$ as a base cube, called the board.
+The two layers are the halves in $x$. A region consists of an \emph{arm}
+in each layer, with $yz$ footprints of equal area. In the applications
+the footprints are rectangles of widths $(Y,\rho Z)$ and $(\rho Y,Z)$,
+in either order, where $0<\rho<1$. In each transverse direction
+the shorter interval shares an endpoint with the longer one.
+Consequently their intersection has widths $(\rho Y,\rho Z)$.
+
+The two arms give a filling $P$. At $\rho=1/3$ we also have a filling $Q$.
+Join the intersection of the footprints through both layers to make a
+\emph{bridge}, and retain the remainder in each layer. With $p=Y/3$,
+$r=Z/3$ the side lists are
+\[
+\begin{array}{c|lll}
+ P&(\half,3p,r)&(\half,p,3r)&\\[2pt]
+ Q&(\half,2p,r)&(\half,p,2r)&(1,p,r).
+\end{array}
+\]
+Each $P$ piece has half the region volume, and each $Q$ piece has a third.
+When $Y\ne Z$, the two $P$ shapes differ, as do the two residual shapes
+in $Q$. The bridge has a full side, which neither residual has.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.71cm,y=.71cm]
+\foreach \t/\lab in {0/{P\text{, layer }0},4.35/{P\text{, layer }1},9.25/{Q\text{, layer }0},13.6/{Q\text{, layer }1}}{
+  \draw[draw=ink!40,densely dashed] (\t,0) rectangle ++(3,3);
+  \node[above,font=\small] at (\t+1.5,3.07) {$\lab$};
+}
+\region{bluewash}{0}{0}{3}{1}{1}
+\region{goldwash}{4.35}{0}{5.35}{3}{2}
+\region{mintwash}{9.25}{0}{10.25}{1}{3}
+\region{mintwash}{13.6}{0}{14.6}{1}{3}
+\region{bluewash}{10.25}{0}{12.25}{1}{1}
+\region{goldwash}{13.6}{1}{14.6}{3}{2}
+\draw[ink!45,line width=.4pt] (8.3,-.2)--(8.3,3.6);
+\end{tikzpicture}
+\caption{Two fillings of the same region. The two green squares marked 3
+are sections of a single tile. Here the wide lengths in $y$ and $z$
+are scaled separately to three diagram units.}
+\label{fig:pq}
+\end{figure}
+
+Two properties will be used repeatedly. First, within either filling,
+no union of two or more pieces is a box. Such a union meets both layers
+and has different transverse sections in them. Second, a subset that
+is a union of whole pieces in both fillings is empty or the entire region.
+Indeed the bridge overlaps both arms in positive volume and each residual
+overlaps its arm. Selection of any one piece forces all the others.
+
+Give a region weight $h$ if its volume, including the current domain
+in the extra coordinates, is $h/N$, where $N$ is the target number of
+tiles. To split it into weights $a,h-a$, cut one extra interval in the
+ratio $a:(h-a)$ and use the same board region on both sides. A terminal
+domain of weight 2 uses $P$, and one of weight 3 uses $Q$.
+Every resulting tile has volume $1/N$. The key operation splits off a
+weight-2 domain on a fresh axis. It spends just two tiles to activate
+one direction. A later bridge prevents the arms on the two sides of
+this cut from reassembling into larger boxes.
+
+\section{An upper bound in every dimension from five onward}\label{sec:seven}
+Choose the least integer $k\ge9$ for which
+\[
+ d\le D(k)=3k-5+(k\bmod 2),\qquad N=6k+6 .
+\]
+We construct $N$ tiles. For $k=9$ we have $D(9)=23$ and $N=60$.
+For $k>9$ the excess $N-2D(k)$ is 14 for odd $k$ and 16 for even $k$.
+The deficit $D(k)-d$ is then at most 3 for odd $k$ and 1 for even $k$,
+so $N\le2d+20$.
+
+\subsection{Seven regions}
+Use grid sizes $2,6,N$ in the three directions, normalizing each to
+unit length. Each entry of the table gives $(y_0,z_0,y_1,z_1)$ in
+grid units, from lower to upper corner of a footprint.
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+Region & Weight & Layer 0 & \multicolumn{1}{c}{Layer 1}\\
+\midrule
+$A$ & $2k$ & $(0,0,6,2k)$ & $(0,0,2,6k)$\\
+$B$ & $k$ & $(0,2k,6,3k)$ & $(4,0,6,3k)$\\
+$C$ & $k+2$ & $(0,3k,6,4k+2)$ & $(4,3k,6,N)$\\
+$D$ & $k+1$ & $(0,4k+4,3,N)$ & $(2,0,3,N)$\\
+$E$ & $k+1$ & $(3,4k+4,6,N)$ & $(3,0,4,N)$\\
+$S$ & $1$ & --- & $(0,6k,2,N)$\\
+$T$ & $1$ & $(0,4k+2,6,4k+4)$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries partition each layer. A row of weight $t$ has volume $t/N$.
+For $A,B,C$ take $p=1/3$, $r=t/N$, and for $D,E$ take $p=1/6$,
+$r=1/3$. These are the pairs of Section~\ref{sec:fill}, all with $p\ne r$.
+The single pieces $S,T$ span all extra axes. Their side lists on the board are
+\[
+   (\half,\third,1/(k+1)),\qquad (\half,1,1/(3(k+1))).
+\]
+
+Any union of two or more regions meets both layers. For a box, the
+two sections must agree. Positive-area overlap between footprints in
+opposite layers therefore forces the two labels to be selected together
+or omitted together. In particular $A$ in layer 0 overlaps $B,D,E$
+in layer 1, and $A$ in layer 1 overlaps $C,T$ in layer 0. Finally $D$
+in layer 0 overlaps $S$ in layer 1. These edges connect all seven
+labels, so only the full board can be such a box.
+
+\subsection{The splitting rules}
+For odd weight $h\ge3$, an \emph{odd chain} splits off a 2 repeatedly
+until a 3 remains. Each internal node in a tree uses the proportional cut
+described in Section~\ref{sec:fill}. For $k\ge10$ use these rules on the
+five nonsingleton regions.
+
+\begin{itemize}
+\item At an even root of weight $t$, take $a$ to be the largest odd
+integer strictly below $t/2$. In $E$ for odd $k$, decrease this $a$
+by two. Give the two children odd chains of weights $a$ and $t-a$.
+\item At an odd root use an odd chain, except in $D$ for even $k$.
+There take $a$ to be the largest odd integer strictly below $k/2$.
+Use an odd chain of weight $a$ and a second child of even weight
+$b=k+1-a\ge8$. In this child split off a 3, then use an odd chain
+of weight $b-3$.
+\end{itemize}
+
+There are three even roots and two odd ones. The number $c$ of
+weight-3 leaves is 8 for odd $k$ and 10 for even $k$. Thus the five
+trees have $(N-2-c)/2$ leaves in total, and five fewer internal nodes.
+Allowing one axis per internal node gives dimension
+$3+(N-2-c)/2-5=D(k)$, including the three board directions.
+The two children of $A$ have odd weights at least 9, hence each has
+at least three internal nodes. For $s=D(k)-d$, use the same axis at
+the first node of each child chain, then at the second, and so on for
+$s$ matched pairs, using distinct axes for different pairs. Use fresh
+axes elsewhere. No axis repeats on a path. Each extra direction
+is private to one region, in the sense that every tile outside it spans
+that direction. All $d$ directions are active.
+
+\subsection{Distinguishing the shapes}
+Omit unit entries from side multisets throughout, since the dimension
+is fixed. Matching nodes only deletes unit entries. We first distinguish
+the regions and, where necessary, the branches at their initial splits.
+An even root supplies lengths with odd numerator and even denominator.
+The smaller lies strictly between $1/6$ and $1/2$, including in $E$, where $t\ge12$, the adjusted numerator is at least $t/2-4$, and at
+$t=12$ it is 3. Ordinary chain cuts supply only $2/h$ and $(h-2)/h$
+for odd $h\ge5$, both of odd denominator.
+
+\paragraph{Region $A$.}
+Both initial lengths have reduced denominator $2k$, since the
+smaller numerator is $k-1$ for even $k$ and $k-2$ for odd $k$.
+No board length has this denominator, as board denominators divide
+$6(k+1)$ and $k\nmid3$. All cuts outside $A$ have weight below $2k$.
+This distinguishes $A$ and its two children.
+
+\paragraph{Separating the other regions.}
+Every board piece in $D,E$ has two sides of length $1/2$, two of
+length $1/3$, or one of length $1/6$. No piece of $B,C,S,T$ has any of
+these three properties. Indeed an ordinary chain cut cannot supply
+$1/2,1/3,1/6$, and an even root cannot supply them either.
+The two singletons differ.
+For even $k$, the initial lengths of $B,C$ have even reduced
+denominator greater than two. They cannot coincide between $B$ and
+$C$ since $\gcd(k,k+2)=2$. All other lengths on $B,C,S,T$ except
+$1/2$ have odd denominator. For odd $k$ each tile of $B,C$ has
+a length $it/N$ with $i\in\{1,2,3\}$ and $t=k,k+2$, respectively.
+Each such length has even reduced denominator, differs from $1/2$,
+and exceeds $1/(k+1)$. None occurs in the other region since
+$1<(k+2)/k<3/2$. This also distinguishes them from $S,T$.
+
+\paragraph{Regions $D,E$.}
+For odd $k$ the initial lengths on $D,E$ are all distinct by
+construction. Their even reduced denominators and sizes exclude
+ordinary chain lengths and the board lengths $1/2,1/3,1/6,2/3$.
+For even $k$ the two initial lengths in $D$ are $a/(k+1)$ and
+$b/(k+1)$. The former is below $1/2$ with odd reduced numerator,
+so it cannot be an ordinary chain length. The latter is above $1/2$
+with even reduced numerator, so the same holds. Neither occurs in
+the board lists unless $a/(k+1)=1/3$, which by the split rule happens
+only at $k=14$. In that case $b=10$, and every tile of the second
+child has length $3/10$ or $7/10$, absent from the other two chains.
+For the remaining comparison, the counts of $1/2$ and $1/6$ in
+a board piece determine its count of $1/3$, as the five lists in
+Section~\ref{sec:fill} show. Ordinary chains change none of these
+counts. The first child of $D$ has one extra $1/3$ and $E$ does not.
+
+\paragraph{Inside a chain.}
+Cancel common initial lengths and compare at the first separation.
+The continuing side $(h-2)/h\ge3/5$ cannot occur on the stopped
+$P$ piece. The only candidate is $3r$, which in $A$ equals
+$k/(k+1)$ with opposite parities in lowest terms, in $B,C$ is below
+$3/5$, and in $D,E$ equals one. At the initial split of the even
+child in $D$ the continuing length $(b-3)/b$ is above $1/2$ and
+cannot equal $2/3$ since $b$ is even. It too is absent from the
+stopped $Q$ piece. Shapes within a single leaf have already been
+distinguished.
+
+\subsection{Irreducibility}
+Suppose a rectangular union of tiles meets two or more regions.
+It spans every extra axis by privacy. Its portion in any one region
+must therefore be independent of the extra coordinates. Both fillings
+occur in every nonsingleton region, so the overlap property of
+Section~\ref{sec:fill} forces all or none of that region. The overlap
+argument on the board now forces the entire cube.
+
+For a union inside one region, its board section at a generic
+extra-coordinate point in any occupied leaf must be a box. Thus it
+is a single piece of that filling. This section is the same throughout
+the union. Since $P$ and $Q$ have different individual board volumes,
+all occupied leaves have a common weight $w$, and their extra-coordinate
+domains form a box.
+
+Within a chain consider the first split with occupied leaves on both
+sides. The stopped leaf spans every later direction and the continuing
+leaves span the whole continuation interval of this split. A box must
+therefore occupy the entire subtree, which contains both weights.
+This argument includes the exceptional initial split of the even child
+in $D$. Consequently at a root having two occupied child chains,
+each child can contribute just one leaf. Their projections away from
+the root direction would have to agree, yet their relative volumes
+are $w/a$ and $w/(t-a)$, which differ. This argument still holds
+with matched directions. Only single tiles remain possible.
+
+\subsection{The nineteen finite cases}\label{sec:small}
+For $5\le d\le23$ use $k=9$ and the same rules except that $E$
+has tree $(2,(3,5))$. Here 5 stands for $(2,3)$. At $d=5$ also
+use $(2,(2,(3,(3,(3,5)))))$ for $A$ and $(3,(3,5))$ for $C$.
+These choices give a side of $138600$ in dimension five.
+
+Visit internal nodes in preorder, left before right, taking the trees
+in order $A,B,C,D,E$. Put $q=d-3$ and let $H$ be one plus the
+maximum internal depth, with roots at depth zero. If $q<H$ assign
+depth $u$ to extra axis $u\bmod q$. Otherwise use the depth itself,
+giving the first $q-H$ repeated occurrences of depths fresh axes
+starting at $H$. Only at $d=7$, change the seventh assignment to
+extra axis 1, numbering axes from zero. A reused axis is cut within
+its current interval.
+
+The accompanying integer check verifies the resulting 60 tiles in
+each dimension. It checks containment, disjoint interiors, activity,
+distinct sorted length lists and the common volume $L^d/60$ in the
+scaled cube of side $L$. These imply coverage. For each of the
+$19\binom{60}{2}=33630$ starting pairs, repeatedly enlarge its
+bounding box by adjoining tiles meeting the interior in positive volume.
+Any box tiled by whole pieces and containing the pair must contain
+each such enlargement. At a fixed point coverage fills the box with
+whole tiles. Thus irreducibility is equivalent to all pairs reaching
+the whole cube, as they do here. This concludes the first upper bound.
+
+\newpage
+\section{Three regions give excess ten}\label{sec:turn}
+Let $m\ge3$ be odd and put $N=56m$. A second construction will use
+$d=28m-5$ directions. It replaces some cuts in extra directions by
+strips removed in the original three. This permits fewer regions and
+adjusts the footprints to the required ratio for a bridge.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=5.0cm,y=4.0cm]
+\region{bluewash}{0}{0}{1}{.625}{$A$}
+\region{goldwash}{0}{.625}{.76190476}{1}{$B$}
+\region{mintwash}{.76190476}{.625}{1}{1}{$C$}
+\node[left,font=\small] at (0,.625) {$5/8$};
+\node[above,font=\small] at (.76190476,1) {$16/21$};
+\node[below,font=\small] at (.5,-.025) {Layer 0};
+\begin{scope}[xshift=6.45cm]
+\region{goldwash}{0}{0}{.28571429}{1}{$B$}
+\region{bluewash}{.28571429}{0}{1}{.875}{$A$}
+\region{mintwash}{.28571429}{.875}{1}{1}{$C$}
+\node[above,font=\small] at (.28571429,1) {$2/7$};
+\node[right,font=\small] at (1,.875) {$7/8$};
+\node[below,font=\small] at (.5,-.025) {Layer 1};
+\end{scope}
+\end{tikzpicture}
+\caption{The initial board for $N=56m$. The horizontal axis is $y$ and
+the vertical axis is $z$, both increasing from zero to one. Each label
+has equal area in the two layers.}
+\label{fig:three}
+\end{figure}
+
+The coordinates are given in Figure~\ref{fig:three}. In order $A,B,C$,
+the weights are $35m,16m,5m$, the wide lengths $(Y,Z)$ are
+\[
+  (1,7/8),\quad (16/21,1),\quad (5/7,3/8),
+\]
+and the initial ratios $\rho$ are $5/7,3/8,1/3$. All pairs are anchored
+as in Section~\ref{sec:fill}. A union of any two regions has different
+sections in the layers since its complement does.
+
+\subsection{Schedule}
+A \emph{peel} of size $t$ at weight $h$ uses a fresh private coordinate,
+fills the lower fraction $t/h$ with $P$ for $t=2$ or $Q$ for $t=3$,
+and continues with unchanged footprints at weight $h-t$.
+To \emph{remove strips}, shorten the narrow interval of each arm by a
+fraction $2/h$, keeping the endpoint shared with the other arm. The two
+removed strips are final tiles, each of volume $(h/(2N))(2/h)=1/N$.
+This step costs no new coordinate and replaces $\rho$ by $\rho(h-2)/h$.
+The retained arms have weight $h-2$. Use the following schedule, where
+each descent uses size-two peels and every region finishes with $Q$ at 3.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Region & Operations before the final $Q$\\
+\midrule
+$A$ & Down to 9, remove strips, down to 5, remove strips.\\
+$B$ & Down to 18, remove strips, peel a $Q$ at 16, down to 3.\\
+$C$ & Down to 3.\\
+\bottomrule
+\end{tabular}
+\end{center}
+All $Q$ fillings are legal since
+\[
+ \frac57\frac79\frac35=\frac38\frac{16}{18}=\frac13 .
+\]
+There are six strip tiles and four $Q$ fillings of three tiles each.
+The other $56m-18$ tiles require $28m-9$ size-two peels. Only one $Q$
+uses a new axis. All axes are active and
+\[
+             d=3+(28m-9)+1=28m-5,\qquad N=2d+10 .
+\]
+Since $m=3+2j$ this gives exactly the progression in Theorem~\ref{thm:main}.
+
+
+\subsection{Distinct shapes}
+Again suppress full sides. The changed footprints and the widths of
+the strips just removed, in layer order, are as follows.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Removal & Layer 0 $(y,z)$ & Layer 1 $(y,z)$ & Strip widths\\
+\midrule
+$A$ at 9  & $(1,35/72)$ & $(5/9,7/8)$ & $5/36,\ 10/63$\\
+$A$ at 5  & $(1,7/24)$ & $(1/3,7/8)$ & $7/36,\ 2/9$\\
+$B$ at 18 & $(16/21,1/3)$ & $(16/63,1)$ & $1/24,\ 2/63$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two arms differ in shape at each $P$ filling, and the three $Q$
+pieces differ by Section~\ref{sec:fill}. Including the strip widths
+and all $Q$ lists, the ranges from smallest to largest nonfull board
+length in $A,B,C$, respectively, are
+\[
+ [5/36,7/8],\qquad [2/63,16/21],\qquad [1/8,5/7].
+\]
+Every $A$ tile carries either $2/(35m)$ or its complement from the
+first peel. Neither occurs in $B,C$. Their board lengths are strictly
+between these values, as are their nonfull extra lengths, which lie
+in $[2/(16m),1-2/(16m)]$. Likewise the first $B$ lengths $2/(16m)$
+and its complement are absent from $C$, where extra lengths lie in
+$[2/(5m),1-2/(5m)]$.
+
+Within one region cancel all common peel lengths and consider the first
+operation separating two tiles. Each displayed strip width is absent
+from the other strip and from every later board piece in its region,
+by the table and the $Q$ lists. It is also absent from subsequent extra
+lengths. After the first $A$ removal those can only be $2/7,5/7$, after
+the second there are none, and after the $B$ removal they are at least
+$2/13$.
+
+At a peel the continuation length $1-t/h$ differs from $t/h$.
+It also differs from the stopped board lengths with one exception.
+\begin{itemize}
+\item In $A$, at odd $h\ge11$ the continuation length is at least $9/11$.
+The only candidate is $7/8$, which would require $h=16$. At $h=7$
+the length $5/7$ is absent from the changed footprints.
+\item In $B$, at $h\ge20$ the continuation length is at least $9/10$.
+The $Q$ peel gives $13/16$. Both exceed $16/21$. At $h=13,11,9,7,5$
+none of the lengths $1-2/h$ equals $1/2,16/21,1/3$ or $16/63$.
+\item In $C$, the only match is $5/7$ at $h=7$. Then the stopped piece
+has length $2/7$, absent from all later board pieces and from the
+remaining cut lengths $2/5,3/5$.
+\end{itemize}
+This proves distinctness under all coordinate permutations.
+
+\subsection{Irreducibility}
+A rectangular union touching multiple regions spans all extra axes
+by privacy. Its board portion in any touched region is constant.
+At the first peel it must select an arm of $P$. At the final $Q$ the
+bridge meets both original arms in positive volume, so the other arm
+is forced as well. Thus it consists of whole regions and fills the cube.
+
+Within one region consider the first operation where a tile is selected.
+If this is a peel, at most one stopped piece can be selected, by
+Section~\ref{sec:fill}. If a later piece is selected too, the stopped
+piece spans every later axis, and the later piece spans the whole
+continuation interval of the cut. Hence the same board box must be
+filled throughout the continuation. At a $P$ peel this is impossible
+since the final bridge crosses both current arms. At the $Q$ peel in
+$B$, the next $P$ would have to fill one $Q$ box with whole arms,
+which their volumes exclude.
+
+Two strips by themselves do not form a box. If a strip and part
+of the remainder are selected, the strip forces spanning every
+subsequent axis. After the removal at 9 in $A$ or 18 in $B$, the
+remainder contains both a $P$ of the reduced pair and a later bridge
+meeting both reduced arms. The whole remainder is therefore forced.
+Adding either or both strips leaves the two layer sections different.
+
+For the last removal in $A$, at weight 5, no subsequent $P$ is available.
+Rescale the two transverse coordinates separately and reflect $y$ so
+that the bridge footprint is $[0,1]^2$ with shared endpoints at zero.
+In layer 0 the residual and strip have footprints
+\[
+      [1,3]\times[0,1],\qquad [0,3]\times[1,5/3],
+\]
+and layer 1 has their transposes. Within one layer these two do not
+form a rectangle. Any nonbridge piece in layer 0 extends to 3 in $y$,
+while layer 1 ends by $5/3$ in $y$. The reverse holds in $z$.
+Equal sections are therefore impossible with any nonbridge piece.
+This leaves only a single tile. The final $Q$ alone has already been
+handled, completing the proof of Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Questions and verification}
+Is the value $2d$ ever attained? By Theorem~\ref{thm:lower}, such an
+example would have exactly one axis with two interior levels and
+all other axes binary. Even if equality is impossible, the least
+excess occurring infinitely often is an integer between 0 and 10.
+A separate question is whether excess at most 10 is possible in
+\emph{every} sufficiently large dimension.
+
+The \href{https://github.com/ecological/mondrian-cubes/tree/main/higher}{accompanying source and checks}
+include a coordinate generator and an integer verifier. From the
+\texttt{checks} directory, run \texttt{python3 -B verify.py} with
+Python 3.10 or newer for Section~\ref{sec:small}. The option
+\texttt{--extended} also tests 123 larger examples. These additional
+tests illustrate the general constructions. They are not needed in
+the proofs. With \texttt{--turn 3 --csv example.csv} the program
+exports the 168 tiles in dimension 79.
+
+\paragraph{Disclosure.}
+OpenAI ChatGPT and Codex assisted substantially with the research,
+including the constructions, proof development, computational checks
+and preparation of this preprint. The mathematical arguments here have
+not been formalized in a proof assistant.
+
+\begin{thebibliography}{9}
+\bibitem{original}
+Y. Filmus, E. A. Hirsch, S. Kurz, F. Ihringer, A. Riazanov, A. V. Smal and
+M. Vinyals, \emph{Irreducible subcube partitions},
+Electronic Journal of Combinatorics \textbf{30} (2023), no.~3, P3.29.
+\href{https://doi.org/10.37236/11862}{doi:10.37236/11862}.
+
+\bibitem{niu}
+M. Niu, \emph{The minimum size of a tight irreducible subcube partition},
+December 2026.
+\href{https://github.com/My-Nlll/tight-irreducible-subcube-partitions/blob/v1.0.0/paper/subcube-partitions.pdf}{Manuscript, release v1.0.0}
+and \href{https://mathdb.com/p/g74309be8340/minimal-weight-vector-conjecture-for-tight-irreducible-subcu}{MathDB solution}.
+
+\bibitem{filmus}
+Y. Filmus (communicator), \emph{More on the minimum and maximum size of
+irreducible subcube partitions}, 25 December 2026.
+\href{https://hexagonmath.org/2612.07788v1}{Hexagon 2612.07788v1}.
+
+\bibitem{cube}
+R. S. Pope, \emph{Perfect Mondrian dissections of the cube: minimality and
+classification}, 23 December 2026.
+\href{https://doi.org/10.5281/zenodo.25577034}{doi:10.5281/zenodo.25577034}.
+
+\bibitem{rado}
+R. Rado, \emph{A theorem on independence relations}, Quarterly Journal
+of Mathematics \textbf{os-13} (1942), 83--89.
+\href{https://doi.org/10.1093/qmath/os-13.1.83}{doi:10.1093/qmath/os-13.1.83}.
+\end{thebibliography}
+\end{document}
