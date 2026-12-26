@@ -2,7 +2,7 @@
 
 Randal S. Pope · Preprint · 26 December 2026
 
-[Read the preprint](paper/Mondrian_Dimensions.pdf) · [LaTeX source](paper/Mondrian_Dimensions.tex) · [Reproduce the checks](checks/README.md)
+[Read the preprint](paper/Mondrian_Dimensions.pdf) · [DOI 10.5281/zenodo.25658146](https://doi.org/10.5281/zenodo.25658146) · [LaTeX source](paper/Mondrian_Dimensions.tex) · [Reproduce the checks](checks/README.md)
 
 How many equal-volume integer boxes of different shapes does it take to fill a cube when every direction is used? Write $I(d)$ for the minimum in dimension $d$ when no proper group of two or more tiles can be combined into a box. Congruence allows any permutation of the side lengths. Every axis must be active, although individual tiles may span it.
 
@@ -44,4 +44,4 @@ pdflatex -halt-on-error Mondrian_Dimensions.tex
 
 The paper adapts arguments for Boolean subcube partitions by Masiyuan Niu and discusses related work communicated by Yuval Filmus. Full references are in the preprint. OpenAI ChatGPT and Codex assisted substantially with research, proof development, code, checks and writing. This is a preprint for review. The Lean project and the DOI for the earlier three-dimensional paper concern that paper only.
 
-Randal S. Pope, *The asymptotic minimum for irreducible perfect Mondrian dissections*, preprint and computational supplement, 26 December 2026. [Project directory](https://github.com/ecological/mondrian-cubes/tree/main/higher).
+Randal S. Pope, *The asymptotic minimum for irreducible perfect Mondrian dissections*, preprint and computational supplement, 26 December 2026. [Zenodo version 1.0](https://zenodo.org/records/25658146) · [Matching source revision](https://github.com/ecological/mondrian-cubes/tree/74f670cc3b43db9c7a02ca17324b28320ef16797/higher) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
